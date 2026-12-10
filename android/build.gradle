@@ -34,13 +34,12 @@ subprojects { subproject ->
                     }
                 }
             }
-            // 2) compileSdk
-            try {
-                if (androidExt.compileSdkVersion == null) {
-                    androidExt.compileSdkVersion = 36
-                }
-            } catch (Exception ignored) {
-            }
+            // 2) compileSdk — dipaksa 36: dependensi androidx transitive
+            //    (fragment 1.7.1, window 1.2.0, activity 1.8.1) minta >= 34,
+            //    sedangkan plugin legacy mendeklarasikan nilai lebih rendah.
+            //    Set dua nama properti (AGP 8/9) dengan try/catch.
+            try { androidExt.compileSdk = 36 } catch (Exception ignored) {}
+            try { androidExt.compileSdkVersion = 36 } catch (Exception ignored) {}
         }
     }
 }
