@@ -25,10 +25,12 @@ subprojects { subproject ->
             if (androidExt.namespace == null) {
                 def manifestFile = subproject.file('src/main/AndroidManifest.xml')
                 if (manifestFile.exists()) {
-                    def pkg = new groovy.util.XmlSlurper()
-                        .parse(manifestFile).@package.text()
-                    if (pkg != null && pkg.toString().trim().length() > 0) {
-                        androidExt.namespace = pkg.toString().trim()
+                    // Gradle 9 tidak lagi mem-bundle groovy-xml (XmlSlurper).
+                    // Pakai regex sederhana utk baca atribut package di manifest.
+                    def m = (manifestFile.text =~ /(?is)<manifest[^>]*\bpackage\s*=\s*"([^"]+)"/)
+                    def pkg = m.find() ? m.group(1) : null
+                    if (pkg != null && pkg.trim().length() > 0) {
+                        androidExt.namespace = pkg.trim()
                     }
                 }
             }
