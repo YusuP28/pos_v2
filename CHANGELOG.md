@@ -3,6 +3,31 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/),
 versi mengikuti [Semantic Versioning](https://semver.org/lang/id/).
 
+## [1.0.7] — 2026-10-22
+
+Rilis perbaikan keamanan + penyempurnaan UI.
+
+### Keamanan
+- Password sekarang di-hash dengan **PBKDF2 + salt per user** (sebelumnya SHA-256 tanpa salt).
+- Migrasi otomatis: hash SHA-256 lama dikonversi saat user login pertama kali — tidak perlu reset password.
+
+### Perbaikan
+- Guard atomik pada `openShift` untuk mencegah dua shift terbuka bersamaan.
+- SQL manajemen user dipindahkan ke `UserRepository` (pemisahan tanggung jawab).
+- Konfigurasi R8: tambah `dontwarn` Play Core agar minify release lolos.
+- Perbaikan sintaks `build.gradle` dan sinkronisasi versi.
+
+### Perubahan UI
+- Dashboard dikelompokkan menjadi 5 kategori dengan `MenuCard` yang reusable:
+  Kategori Grup, Keuangan, Operasional, Pengaturan, dan menu utama.
+- Diskon per item: persen (%) maupun nominal, dengan PIN admin untuk diskon >20%.
+- Layout dialog diskon diperbaiki (radio button + validasi).
+
+### Build & CI
+- Build APK memakai **split-per-abi** (arm64-v8a) sehingga ukuran unduhan jauh lebih kecil
+  dibanding APK universal sebelumnya.
+- Hapus `abiFilters` yang konflik dengan `--split-per-abi`.
+
 ## [1.0.0] — 2026-09-18
 
 Rilis stabil pertama. Aplikasi POS offline-first lengkap untuk retail.
