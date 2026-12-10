@@ -24,7 +24,7 @@ dependencies:
   image: ^3.3.0
   esc_pos_utils: ^1.1.0
   crypto: ^3.0.8
-  package_info_plus: ^8.1.1
+  package_info_plus: ^10.2.2
 
 dev_dependencies:
   flutter_test:
