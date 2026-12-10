@@ -22,7 +22,7 @@ dependencies:
   shared_preferences: ^2.5.6
   image_picker: ^1.2.4
   image: ^4.13.1
-  esc_pos_utils: ^1.1.0
+  esc_pos_utils_plus: ^2.0.4
   crypto: ^3.0.8
   package_info_plus: ^10.2.2
 
