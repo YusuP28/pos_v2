@@ -51,7 +51,7 @@ class BtScannerService {
     });
 
     try {
-      await FlutterBluePlus.startScan(timeout: timeout);
+      await FlutterBluePlus.startScan(timeout: timeout, license: 'YOUR_LICENSE_KEY');
     } catch (e) {
       _scanning = false;
       rethrow;
