@@ -19,6 +19,9 @@ subprojects {
 // dan compileSdk. AGP 8+ wajibkan keduanya. Inject dari AndroidManifest.
 subprojects { subproject ->
     subproject.plugins.withId('com.android.library') {
+        if (subproject.name == 'blue_thermal_printer') {
+            subproject.ext.set('compileSdkVersion', 36)
+        }
         def androidExt = subproject.extensions.findByName('android')
         if (androidExt != null) {
             // 1) Namespace
@@ -42,6 +45,9 @@ subprojects { subproject ->
             try { androidExt.compileSdkVersion = 36 } catch (Exception ignored) {}
             // Override the legacy plugin's own compileSdkVersion after evaluation.
             subproject.afterEvaluate {
+                if (subproject.name == 'blue_thermal_printer') {
+                    subproject.ext.set('compileSdkVersion', 36)
+                }
                 try { androidExt.compileSdk = 36 } catch (Exception ignored) {}
                 try { androidExt.compileSdkVersion = 36 } catch (Exception ignored) {}
             }
