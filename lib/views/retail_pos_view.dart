@@ -913,10 +913,9 @@ class _CheckoutDialogState extends State<_CheckoutDialog> {
                             controller: _paid,
                             keyboardType: TextInputType.number,
                             onChanged: (_) => setState(() {}),
-                            decoration: const InputDecoration(
+                            decoration: InputDecoration(
                               labelText: 'Jumlah bayar',
-                              labelStyle: TextStyle(fontSize: 12),
-                              border: OutlineInputBorder(),
+                              border: const OutlineInputBorder(),
                               isDense: true,
                               contentPadding: const EdgeInsets.symmetric(
                                   horizontal: 10, vertical: 10),
