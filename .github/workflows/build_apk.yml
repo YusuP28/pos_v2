@@ -33,8 +33,12 @@ jobs:
 
       - name: Patch legacy printer compile SDK
         run: |
-          plugin_gradle=$(find "$PUB_CACHE/hosted/pub.dev" -path '*/blue_thermal_printer-*/android/build.gradle' -print -quit)
+          echo "PUB_CACHE=$PUB_CACHE"
+          echo 'Searching dependency locations:'
+          find "$HOME" -type f -path '*/blue_thermal_printer-*/android/build.gradle' -print
+          plugin_gradle=$(find "$HOME" -type f -path '*/blue_thermal_printer-*/android/build.gradle' -print -quit)
           test -f "$plugin_gradle"
+          echo "Patching: $plugin_gradle"
           grep -n 'compileSdkVersion' "$plugin_gradle"
           sed -i 's/compileSdkVersion 31/compileSdkVersion 36/' "$plugin_gradle"
           grep -n 'compileSdkVersion' "$plugin_gradle"
