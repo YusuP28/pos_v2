@@ -135,6 +135,7 @@ class _InfoTokoViewState extends State<InfoTokoView> {
     }
 
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       appBar: AppAppBar(
         title: 'Info Toko',
         subtitle: 'Nama, alamat, logo, footer struk',

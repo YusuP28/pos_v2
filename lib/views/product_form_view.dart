@@ -109,6 +109,7 @@ class _ProductFormViewState extends State<ProductFormView> {
     );
 
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       appBar: AppAppBar(
         title: widget.existing == null ? 'Tambah Produk' : 'Edit Produk',
         subtitle: 'Isi data produk',

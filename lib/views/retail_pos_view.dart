@@ -56,6 +56,7 @@ class _RetailPosViewState extends State<RetailPosView> {
     }).toList();
 
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       appBar: AppAppBar(
         title: 'Retail POS',
         subtitle: 'Mode kasir / penjualan',
