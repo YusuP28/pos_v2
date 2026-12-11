@@ -36,6 +36,10 @@ class _RetailPosViewState extends State<RetailPosView> {
       context.read<ProductViewModel>().load();
       context.read<CategoryViewModel>().load();
       context.read<SettingsViewModel>().load();
+      final auth = context.read<AuthViewModel>();
+      final shift = context.read<ShiftViewModel>()
+        ..pendingUserId = auth.currentUser?.id;
+      shift.load();
     });
   }
 
@@ -146,9 +150,9 @@ class _RetailPosViewState extends State<RetailPosView> {
                                   gridDelegate:
                                       SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: cols,
-                                    childAspectRatio: 1.35,
-                                    crossAxisSpacing: 4,
-                                    mainAxisSpacing: 4,
+                                    childAspectRatio: 1.55,
+                                    crossAxisSpacing: 3,
+                                    mainAxisSpacing: 3,
                                   ),
                                   itemCount: filtered.length,
                                   itemBuilder: (_, i) {
@@ -335,8 +339,8 @@ class _OrderPanel extends StatelessWidget {
                   )
                 : ListView.separated(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: 6,
-                      vertical: 2,
+                      horizontal: 4,
+                      vertical: 0,
                     ),
                     itemCount: cart.items.length,
                     separatorBuilder: (_, __) => const Divider(height: 1),
@@ -347,7 +351,7 @@ class _OrderPanel extends StatelessWidget {
                           !canPlus &&
                           cart.quantityOf(it.product) >= it.product.stock;
                       return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 1),
+                        padding: const EdgeInsets.symmetric(vertical: 0),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

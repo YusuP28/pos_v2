@@ -31,6 +31,7 @@ class _PosAppState extends State<PosApp> {
       debugShowCheckedModeBanner: false,
       themeMode: _themeMode,
       theme: base.copyWith(
+        textTheme: base.textTheme.apply(bodyColor: Colors.black87, displayColor: Colors.black87),
         appBarTheme: const AppBarTheme(
           toolbarHeight: 48,
           elevation: 0,
