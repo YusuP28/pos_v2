@@ -20,6 +20,10 @@ subprojects {
 subprojects { subproject ->
     subproject.plugins.withId('com.android.library') {
         if (subproject.name == 'blue_thermal_printer') {
+            subproject.file('build.gradle').text = subproject.file('build.gradle').text
+                .replace('compileSdkVersion 31', 'compileSdkVersion 36')
+        }
+        if (subproject.name == 'blue_thermal_printer') {
             subproject.ext.set('compileSdkVersion', 36)
         }
         def androidExt = subproject.extensions.findByName('android')
