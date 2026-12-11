@@ -50,10 +50,31 @@ class _PosAppState extends State<PosApp> {
         ),
         visualDensity: VisualDensity.standard,
       ),
-      darkTheme: ThemeData.dark(useMaterial3: true).copyWith(
+      darkTheme: ThemeData(
+        useMaterial3: true,
+        brightness: Brightness.dark,
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.deepPurple,
           brightness: Brightness.dark,
+        ),
+        scaffoldBackgroundColor: const Color(0xFF121212),
+        appBarTheme: const AppBarTheme(
+          toolbarHeight: 48,
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          backgroundColor: Color(0xFF121212),
+          surfaceTintColor: Colors.transparent,
+          foregroundColor: Colors.white,
+          titleTextStyle: TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+            color: Colors.white,
+          ),
+          iconTheme: IconThemeData(size: 18, color: Colors.white),
+        ),
+        inputDecorationTheme: const InputDecorationTheme(
+          labelStyle: TextStyle(color: Colors.white70),
+          hintStyle: TextStyle(color: Colors.white54),
         ),
       ),
       home: SplashView(onToggleTheme: _toggleTheme),

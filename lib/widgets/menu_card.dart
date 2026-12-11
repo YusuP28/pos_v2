@@ -71,7 +71,7 @@ class MenuCard extends StatelessWidget {
                   child: Icon(Icons.lock, size: 14, color: Colors.orange),
                 )
               else if (subtitle != null)
-                const Icon(Icons.chevron_right, size: 18, color: Colors.black38),
+                Icon(Icons.chevron_right, size: 18, color: Theme.of(context).colorScheme.onSurfaceVariant),
             ],
           ),
         ),
