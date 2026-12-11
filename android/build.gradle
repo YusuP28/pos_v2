@@ -40,6 +40,9 @@ subprojects { subproject ->
             //    Set dua nama properti (AGP 8/9) dengan try/catch.
             try { androidExt.compileSdk = 36 } catch (Exception ignored) {}
             try { androidExt.compileSdkVersion = 36 } catch (Exception ignored) {}
+            // AAR metadata checks can evaluate before the Android extension
+            // receives the compile SDK; set the legacy plugin property too.
+            subproject.ext.compileSdkVersion = 36
         }
     }
 }
