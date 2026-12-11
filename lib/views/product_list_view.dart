@@ -431,7 +431,9 @@ class _ProductListViewState extends State<ProductListView> {
                                                       fontSize: 10),
                                                 ),
                                                 Text(
-                                                  'Stok: ${p.stock.toStringAsFixed(0)} ${p.unit}',
+                                                  p.unlimitedStock
+                                                      ? 'Stok: tidak terbatas'
+                                                      : 'Stok: ${p.stock.toStringAsFixed(0)} ${p.unit}',
                                                   style: const TextStyle(
                                                       fontSize: 10),
                                                 ),

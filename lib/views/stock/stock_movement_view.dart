@@ -59,7 +59,9 @@ class _StockMovementViewState extends State<StockMovementView> {
                           style: TextStyle(fontSize: 12)),
                       const Spacer(),
                       Text(
-                        '${p.stock.toStringAsFixed(0)} ${p.unit}',
+                        p.unlimitedStock
+                            ? 'Tidak terbatas'
+                            : '${p.stock.toStringAsFixed(0)} ${p.unit}',
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,

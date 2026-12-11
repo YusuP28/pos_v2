@@ -114,15 +114,23 @@ class _ExpenseViewState extends State<ExpenseView> {
                         final result = await showDialog<String>(
                           context: ctx,
                           builder: (dctx) => AlertDialog(
+                            insetPadding: const EdgeInsets.symmetric(
+                                horizontal: 24, vertical: 24),
                             title: const Text('Tambah Kategori',
                                 style: TextStyle(fontSize: 15)),
-                            content: TextField(
-                              controller: c,
-                              autofocus: true,
-                              decoration: const InputDecoration(
-                                labelText: 'Nama kategori',
-                                border: OutlineInputBorder(),
-                                isDense: true,
+                            content: SingleChildScrollView(
+                              padding: EdgeInsets.only(
+                                bottom: MediaQuery.viewInsetsOf(dctx).bottom,
+                              ),
+                              child: TextField(
+                                controller: c,
+                                autofocus: true,
+                                textInputAction: TextInputAction.done,
+                                decoration: const InputDecoration(
+                                  labelText: 'Nama kategori',
+                                  border: OutlineInputBorder(),
+                                  isDense: true,
+                                ),
                               ),
                             ),
                             actions: [

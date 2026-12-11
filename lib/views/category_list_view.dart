@@ -24,17 +24,24 @@ class _CategoryListViewState extends State<CategoryListView> {
     final result = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
         title: Text(
           existing == null ? 'Tambah Kategori' : 'Edit Kategori',
           style: const TextStyle(fontSize: 15),
         ),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          decoration: const InputDecoration(
-            labelText: 'Nama kategori',
-            border: OutlineInputBorder(),
-            isDense: true,
+        content: SingleChildScrollView(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.viewInsetsOf(ctx).bottom,
+          ),
+          child: TextField(
+            controller: controller,
+            autofocus: true,
+            textInputAction: TextInputAction.done,
+            decoration: const InputDecoration(
+              labelText: 'Nama kategori',
+              border: OutlineInputBorder(),
+              isDense: true,
+            ),
           ),
         ),
         actions: [

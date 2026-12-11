@@ -7,7 +7,8 @@ import 'login_view.dart';
 import 'pin_view.dart';
 
 class SplashView extends StatefulWidget {
-  const SplashView({super.key});
+  final VoidCallback? onToggleTheme;
+  const SplashView({super.key, this.onToggleTheme});
 
   @override
   State<SplashView> createState() => _SplashViewState();
@@ -28,7 +29,7 @@ class _SplashViewState extends State<SplashView> {
       } else if (auth.state == AuthState.needPin) {
         target = const PinView();
       } else {
-        target = const HomeView();
+        target = HomeView(onToggleTheme: widget.onToggleTheme);
       }
 
       Navigator.of(context).pushReplacement(

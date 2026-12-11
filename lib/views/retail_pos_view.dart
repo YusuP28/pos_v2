@@ -145,14 +145,14 @@ class _RetailPosViewState extends State<RetailPosView> {
                                   gridDelegate:
                                       SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: cols,
-                                    childAspectRatio: 1.05,
-                                    crossAxisSpacing: 6,
-                                    mainAxisSpacing: 6,
+                                    childAspectRatio: 1.35,
+                                    crossAxisSpacing: 4,
+                                    mainAxisSpacing: 4,
                                   ),
                                   itemCount: filtered.length,
                                   itemBuilder: (_, i) {
                                     final p = filtered[i];
-                                    final habis = p.stock <= 0;
+                                    final habis = !p.unlimitedStock && p.stock <= 0;
                                     return Opacity(
                                       opacity: habis ? 0.5 : 1,
                                       child: Card(
@@ -202,7 +202,9 @@ class _RetailPosViewState extends State<RetailPosView> {
                                                       fontWeight: FontWeight.w600),
                                                 ),
                                                 Text(
-                                                  'Stok ${p.stock.toStringAsFixed(0)} ${p.unit}',
+                                                  p.unlimitedStock
+                                                      ? 'Stok tidak terbatas'
+                                                      : 'Stok ${p.stock.toStringAsFixed(0)} ${p.unit}',
                                                   style: const TextStyle(
                                                       fontSize: 10),
                                                 ),
@@ -265,7 +267,7 @@ class _RetailPosViewState extends State<RetailPosView> {
       return;
     }
 
-    if (product.stock <= 0) {
+    if (!product.unlimitedStock && product.stock <= 0) {
       if (!context.mounted) return;
       await AppDialog.error(
         context,
@@ -340,10 +342,11 @@ class _OrderPanel extends StatelessWidget {
                     itemBuilder: (_, i) {
                       final it = cart.items[i];
                       final canPlus = cart.canIncrease(it.product);
-                      final maxReached = !canPlus &&
+                      final maxReached = !it.product.unlimitedStock &&
+                          !canPlus &&
                           cart.quantityOf(it.product) >= it.product.stock;
                       return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 2),
+                        padding: const EdgeInsets.symmetric(vertical: 1),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -662,18 +665,23 @@ class _OrderPanel extends StatelessWidget {
     return showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
+        insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
         title: const Text('PIN Admin', style: TextStyle(fontSize: 15)),
-        content: TextField(
-          controller: ctrl,
-          keyboardType: TextInputType.number,
-          obscureText: true,
-          maxLength: 6,
-          autofocus: true,
-          decoration: const InputDecoration(
-            labelText: 'PIN 6-digit',
-            border: OutlineInputBorder(),
-            isDense: true,
-            counterText: '',
+        content: SingleChildScrollView(
+          padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
+          child: TextField(
+            controller: ctrl,
+            keyboardType: TextInputType.number,
+            obscureText: true,
+            maxLength: 6,
+            autofocus: true,
+            textInputAction: TextInputAction.done,
+            decoration: const InputDecoration(
+              labelText: 'PIN 6-digit',
+              border: OutlineInputBorder(),
+              isDense: true,
+              counterText: '',
+            ),
           ),
         ),
         actions: [
@@ -910,8 +918,14 @@ class _CheckoutDialogState extends State<_CheckoutDialog> {
                               labelStyle: TextStyle(fontSize: 12),
                               border: OutlineInputBorder(),
                               isDense: true,
-                              contentPadding: EdgeInsets.symmetric(
-                                  horizontal: 8, vertical: 8),
+                              contentPadding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 10),
+                              filled: true,
+                              fillColor: Theme.of(context).colorScheme.surface,
+                              labelStyle: TextStyle(
+                                fontSize: 12,
+                                color: Theme.of(context).colorScheme.onSurfaceVariant,
+                              ),
                             ),
                           ),
                           if (_method == 'cash') ...[

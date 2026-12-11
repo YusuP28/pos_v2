@@ -17,7 +17,8 @@ import 'pengaturan_view.dart';
 import 'retail_pos_view.dart';
 
 class HomeView extends StatefulWidget {
-  const HomeView({super.key});
+  final VoidCallback? onToggleTheme;
+  const HomeView({super.key, this.onToggleTheme});
 
   @override
   State<HomeView> createState() => _HomeViewState();
@@ -69,6 +70,15 @@ class _HomeViewState extends State<HomeView> {
         title: 'POS v2',
         subtitle: 'Selamat datang',
         actions: [
+          IconButton(
+            tooltip: 'Ganti tema',
+            icon: Icon(
+              Theme.of(context).brightness == Brightness.dark
+                  ? Icons.light_mode
+                  : Icons.dark_mode,
+            ),
+            onPressed: widget.onToggleTheme,
+          ),
           IconButton(
             tooltip: 'Logout',
             icon: const Icon(Icons.logout),

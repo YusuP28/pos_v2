@@ -9,7 +9,7 @@ class DbHelper {
   static final DbHelper instance = DbHelper._();
 
   static const _dbName = 'pos_v2.db';
-  static const _dbVersion = 7;
+  static const _dbVersion = 9;
 
   Database? _db;
 
@@ -83,6 +83,11 @@ class DbHelper {
     if (oldV < 8) {
       await db.execute("ALTER TABLE users ADD COLUMN password_salt TEXT NOT NULL DEFAULT ''");
     }
+    if (oldV < 9) {
+      await db.execute(
+        'ALTER TABLE products ADD COLUMN unlimited_stock INTEGER NOT NULL DEFAULT 0',
+      );
+    }
   }
 
   Future<void> _createUsersTable(Database db) async {
@@ -131,6 +136,7 @@ class DbHelper {
         price REAL NOT NULL DEFAULT 0,
         cost_price REAL NOT NULL DEFAULT 0,
         stock REAL NOT NULL DEFAULT 0,
+        unlimited_stock INTEGER NOT NULL DEFAULT 0,
         unit TEXT NOT NULL DEFAULT 'pcs',
         is_active INTEGER NOT NULL DEFAULT 1,
         created_at TEXT NOT NULL,

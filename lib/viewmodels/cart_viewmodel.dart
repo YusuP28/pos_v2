@@ -23,7 +23,7 @@ class CartViewModel extends ChangeNotifier {
   }
 
   bool canIncrease(Product product) {
-    return quantityOf(product) < product.stock;
+    return product.unlimitedStock || quantityOf(product) < product.stock;
   }
 
   void add(Product product) {

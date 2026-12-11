@@ -26,6 +26,7 @@ class _ProductFormViewState extends State<ProductFormView> {
   late final TextEditingController _unit;
   int? _categoryId;
   bool _active = true;
+  bool _unlimitedStock = false;
 
   @override
   void initState() {
@@ -43,6 +44,7 @@ class _ProductFormViewState extends State<ProductFormView> {
     _stock = TextEditingController(
       text: p == null ? '' : p.stock.toStringAsFixed(0),
     );
+    _unlimitedStock = p?.unlimitedStock ?? false;
     _unit = TextEditingController(text: p?.unit ?? 'pcs');
     _categoryId = p?.categoryId;
     _active = p?.isActive ?? true;
@@ -79,6 +81,7 @@ class _ProductFormViewState extends State<ProductFormView> {
       price: price,
       costPrice: cost,
       stock: stock,
+      unlimitedStock: _unlimitedStock,
       unit: _unit.text.trim().isEmpty ? 'pcs' : _unit.text.trim(),
       isActive: _active,
     );
@@ -195,6 +198,14 @@ class _ProductFormViewState extends State<ProductFormView> {
                     ),
                   ),
                 ],
+              ),
+              SwitchListTile(
+                dense: true,
+                visualDensity: VisualDensity.compact,
+                value: _unlimitedStock,
+                onChanged: (v) => setState(() => _unlimitedStock = v),
+                title: const Text('Stok tidak terbatas', style: TextStyle(fontSize: 12)),
+                contentPadding: EdgeInsets.zero,
               ),
               const SizedBox(height: 4),
               SwitchListTile(

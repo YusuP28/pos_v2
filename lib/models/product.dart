@@ -7,6 +7,7 @@ class Product {
   final double price;
   final double costPrice;
   final double stock;
+  final bool unlimitedStock;
   final String unit;
   final bool isActive;
 
@@ -19,6 +20,7 @@ class Product {
     required this.price,
     this.costPrice = 0,
     this.stock = 0,
+    this.unlimitedStock = false,
     this.unit = 'pcs',
     this.isActive = true,
   });
@@ -32,6 +34,7 @@ class Product {
         price: (map['price'] as num).toDouble(),
         costPrice: (map['cost_price'] as num?)?.toDouble() ?? 0,
         stock: (map['stock'] as num?)?.toDouble() ?? 0,
+        unlimitedStock: ((map['unlimited_stock'] as int?) ?? 0) == 1,
         unit: (map['unit'] as String?) ?? 'pcs',
         isActive: ((map['is_active'] as int?) ?? 1) == 1,
       );
@@ -44,6 +47,7 @@ class Product {
         'price': price,
         'cost_price': costPrice,
         'stock': stock,
+        'unlimited_stock': unlimitedStock ? 1 : 0,
         'unit': unit,
         'is_active': isActive ? 1 : 0,
       };

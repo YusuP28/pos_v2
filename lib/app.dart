@@ -2,8 +2,23 @@ import 'package:flutter/material.dart';
 
 import 'views/splash_view.dart';
 
-class PosApp extends StatelessWidget {
+class PosApp extends StatefulWidget {
   const PosApp({super.key});
+
+  @override
+  State<PosApp> createState() => _PosAppState();
+}
+
+class _PosAppState extends State<PosApp> {
+  ThemeMode _themeMode = ThemeMode.light;
+
+  void _toggleTheme() {
+    setState(() {
+      _themeMode = _themeMode == ThemeMode.light
+          ? ThemeMode.dark
+          : ThemeMode.light;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -14,6 +29,7 @@ class PosApp extends StatelessWidget {
     return MaterialApp(
       title: 'POS v2',
       debugShowCheckedModeBanner: false,
+      themeMode: _themeMode,
       theme: base.copyWith(
         appBarTheme: const AppBarTheme(
           toolbarHeight: 48,
@@ -34,7 +50,13 @@ class PosApp extends StatelessWidget {
         ),
         visualDensity: VisualDensity.standard,
       ),
-      home: const SplashView(),
+      darkTheme: ThemeData.dark(useMaterial3: true).copyWith(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.deepPurple,
+          brightness: Brightness.dark,
+        ),
+      ),
+      home: SplashView(onToggleTheme: _toggleTheme),
     );
   }
 }

@@ -39,7 +39,7 @@ class ExportService {
     final rows = await db.query('products', orderBy: 'name ASC');
 
     final buffer = StringBuffer();
-    buffer.writeln('id;name;sku;barcode;category_id;price;cost_price;stock;unit;is_active');
+    buffer.writeln('id;name;sku;barcode;category_id;price;cost_price;stock;unlimited_stock;unit;is_active');
     for (final r in rows) {
       buffer.writeln([
         _csv('${r['id']}'),
@@ -50,6 +50,7 @@ class ExportService {
         _csv('${r['price']}'),
         _csv('${r['cost_price']}'),
         _csv('${r['stock']}'),
+        _csv('${r['unlimited_stock'] ?? 0}'),
         _csv(r['unit'] as String?),
         _csv('${r['is_active']}'),
       ].join(';'));

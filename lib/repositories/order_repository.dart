@@ -53,7 +53,7 @@ class OrderRepository {
       for (final it in items) {
         final rows = await txn.query(
           'products',
-          columns: ['stock'],
+          columns: ['stock', 'unlimited_stock'],
           where: 'id = ?',
           whereArgs: [it.product.id],
           limit: 1,
@@ -62,7 +62,8 @@ class OrderRepository {
           throw Exception('Produk ${it.product.name} tidak ditemukan.');
         }
         final stock = (rows.first['stock'] as num).toDouble();
-        if (stock < it.quantity) {
+        final unlimited = (rows.first['unlimited_stock'] as int? ?? 0) == 1;
+        if (!unlimited && stock < it.quantity) {
           throw Exception(
             'Stok ${it.product.name} tidak cukup (tersedia ${stock.toStringAsFixed(0)} ${it.product.unit}).',
           );
@@ -95,7 +96,7 @@ class OrderRepository {
           'created_at': nowIso,
         });
         await txn.rawUpdate(
-          'UPDATE products SET stock = stock - ? WHERE id = ?',
+          'UPDATE products SET stock = CASE WHEN unlimited_stock = 1 THEN stock ELSE stock - ? END WHERE id = ?',
           [it.quantity, it.product.id],
         );
       }

@@ -185,7 +185,9 @@ class _StockReportViewState extends State<StockReportView>
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                '${p.stock.toStringAsFixed(0)} ${p.unit}',
+                p.unlimitedStock
+                    ? 'Tidak terbatas'
+                    : '${p.stock.toStringAsFixed(0)} ${p.unit}',
                 style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
