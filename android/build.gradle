@@ -18,9 +18,6 @@ subprojects {
 // Patch: legacy plugin (blue_thermal_printer 1.2.3) tidak punya namespace
 // dan compileSdk. AGP 8+ wajibkan keduanya. Inject dari AndroidManifest.
 subprojects { subproject ->
-    subproject.ext.compileSdkVersion = 36
-    subproject.ext.targetSdkVersion = 36
-    subproject.ext.android_compileSdkVersion = 36
     subproject.plugins.withId('com.android.library') {
         def androidExt = subproject.extensions.findByName('android')
         if (androidExt != null) {
@@ -43,10 +40,11 @@ subprojects { subproject ->
             //    Set dua nama properti (AGP 8/9) dengan try/catch.
             try { androidExt.compileSdk = 36 } catch (Exception ignored) {}
             try { androidExt.compileSdkVersion = 36 } catch (Exception ignored) {}
-            // Keep legacy plugin fields aligned before its Android plugin is configured.
-            subproject.ext.compileSdkVersion = 36
-            subproject.ext.targetSdkVersion = 36
-            subproject.ext.android_compileSdkVersion = 36
+            // Override the legacy plugin's own compileSdkVersion after evaluation.
+            subproject.afterEvaluate {
+                try { androidExt.compileSdk = 36 } catch (Exception ignored) {}
+                try { androidExt.compileSdkVersion = 36 } catch (Exception ignored) {}
+            }
         }
     }
 }
