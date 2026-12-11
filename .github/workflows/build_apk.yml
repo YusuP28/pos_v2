@@ -35,8 +35,8 @@ jobs:
         run: |
           plugin_dir=$(dirname "$(find "$PUB_CACHE/hosted/pub.dev" -path '*/blue_thermal_printer-*/android/build.gradle' -print -quit)")
           test -n "$plugin_dir"
-          sed -i 's/compileSdkVersion 31/compileSdkVersion 36/' "$plugin_dir/android/build.gradle"
-          grep -n 'compileSdkVersion' "$plugin_dir/android/build.gradle"
+          sed -i 's/compileSdkVersion 31/compileSdkVersion 36/' "$plugin_dir/build.gradle"
+          grep -n 'compileSdkVersion' "$plugin_dir/build.gradle"
 
       - name: Analyze
         run: flutter analyze --no-fatal-infos --no-fatal-warnings || true
