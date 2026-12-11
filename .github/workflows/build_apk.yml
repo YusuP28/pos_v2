@@ -33,10 +33,11 @@ jobs:
 
       - name: Patch legacy printer compile SDK
         run: |
-          plugin_dir=$(dirname "$(find "$PUB_CACHE/hosted/pub.dev" -path '*/blue_thermal_printer-*/android/build.gradle' -print -quit)")
-          test -n "$plugin_dir"
-          sed -i 's/compileSdkVersion 31/compileSdkVersion 36/' "$plugin_dir/build.gradle"
-          grep -n 'compileSdkVersion' "$plugin_dir/build.gradle"
+          plugin_gradle=$(find "$PUB_CACHE/hosted/pub.dev" -path '*/blue_thermal_printer-*/android/build.gradle' -print -quit)
+          test -f "$plugin_gradle"
+          grep -n 'compileSdkVersion' "$plugin_gradle"
+          sed -i 's/compileSdkVersion 31/compileSdkVersion 36/' "$plugin_gradle"
+          grep -n 'compileSdkVersion' "$plugin_gradle"
 
       - name: Analyze
         run: flutter analyze --no-fatal-infos --no-fatal-warnings || true
