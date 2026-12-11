@@ -36,7 +36,7 @@ jobs:
           echo "PUB_CACHE=$PUB_CACHE"
           echo 'Searching dependency locations:'
           find "$HOME" -type f -path '*/blue_thermal_printer-*/android/build.gradle' -print
-          plugin_gradle=$(find "$HOME/.pub-cache/hosted/pub.dev" -type f -path '*/blue_thermal_printer-*/android/build.gradle' -print -quit)
+          plugin_gradle=$(find "$HOME/.pub-cache/hosted/pub.dev" -type f -path '*/blue_thermal_printer-*/android/build.gradle' ! -path '*/example/*' -print -quit)
           test -f "$plugin_gradle"
           echo "Patching: $plugin_gradle"
           grep -n 'compileSdkVersion' "$plugin_gradle"
