@@ -153,9 +153,11 @@ class _SettingsViewState extends State<SettingsView> {
       builder: (ctx) => AlertDialog(
         title: Text(hasPin ? 'Ganti PIN' : 'Atur PIN',
             style: const TextStyle(fontSize: 16)),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
+        content: SingleChildScrollView(
+          padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
             const Text('PIN 4-digit untuk buka aplikasi.',
                 style: TextStyle(fontSize: 11, color: Colors.grey)),
             const SizedBox(height: 8),
@@ -263,9 +265,11 @@ class _SettingsViewState extends State<SettingsView> {
       builder: (ctx) => AlertDialog(
         title: Text(hasPin ? 'Ganti PIN Admin' : 'Atur PIN Admin',
             style: const TextStyle(fontSize: 16)),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
+        content: SingleChildScrollView(
+          padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
             const Text('PIN Admin 6-digit. Hanya admin yang tahu.',
                 style: TextStyle(fontSize: 11, color: Colors.grey)),
             const SizedBox(height: 8),
