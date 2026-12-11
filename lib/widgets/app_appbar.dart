@@ -18,7 +18,7 @@ class AppAppBar extends AppBar {
                 style: TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.w700,
-                  color: Theme.of(context).colorScheme.onSurface,
+                  color: foregroundColor,
                   height: 1.1,
                 ),
               ),
@@ -28,7 +28,7 @@ class AppAppBar extends AppBar {
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w400,
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  color: foregroundColor?.withOpacity(0.7),
                   height: 1.1,
                 ),
               ),
