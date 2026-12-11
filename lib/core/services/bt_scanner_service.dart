@@ -75,7 +75,10 @@ class BtScannerService {
   Future<void> pair(String deviceId) async {
     final device = BluetoothDevice.fromId(deviceId);
     try {
-      await device.connect(timeout: const Duration(seconds: 15), license: 'YOUR_LICENSE_KEY');
+      await device.connect(
+        timeout: const Duration(seconds: 15),
+        license: License.nonprofit,
+      );
       // Setelah connect, kita lepas supaya blue_thermal_printer
       // bisa connect sendiri.
       await Future.delayed(const Duration(milliseconds: 500));
