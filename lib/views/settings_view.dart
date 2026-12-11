@@ -187,7 +187,8 @@ class _SettingsViewState extends State<SettingsView> {
                 counterText: '',
               ),
             ),
-          ],
+            ],
+          ),
         ),
         actions: [
           TextButton(
@@ -299,7 +300,8 @@ class _SettingsViewState extends State<SettingsView> {
                 counterText: '',
               ),
             ),
-          ],
+            ],
+          ),
         ),
         actions: [
           TextButton(
