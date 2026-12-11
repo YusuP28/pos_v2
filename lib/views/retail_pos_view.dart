@@ -558,13 +558,18 @@ class _OrderPanel extends StatelessWidget {
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setSt) => AlertDialog(
           title: const Text('Diskon Item', style: TextStyle(fontSize: 15)),
-          content: SizedBox(
-            width: 340,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(item.product.name,
+          content: SingleChildScrollView(
+            keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.viewInsetsOf(ctx).bottom,
+            ),
+            child: SizedBox(
+              width: 340,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(item.product.name,
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
                 const SizedBox(height: 4),
                 Text('Harga: ${Currency.format(item.subtotal)}',
@@ -607,7 +612,8 @@ class _OrderPanel extends StatelessWidget {
                     isDense: true,
                   ),
                 ),
-              ],
+                ],
+              ),
             ),
           ),
           actions: [
@@ -865,6 +871,7 @@ class _CheckoutDialogState extends State<_CheckoutDialog> {
           bottom: bottomInset + 12,
         ),
         child: SingleChildScrollView(
+          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [

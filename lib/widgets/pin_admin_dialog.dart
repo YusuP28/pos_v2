@@ -82,9 +82,13 @@ class _PinAdminDialogState extends State<_PinAdminDialog> {
           Text('Akses Admin', style: TextStyle(fontSize: 15)),
         ],
       ),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
+      content: SingleChildScrollView(
+        padding: EdgeInsets.only(
+          bottom: MediaQuery.viewInsetsOf(context).bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
           const Text(
             'Masukkan PIN Admin (6 digit) untuk mengakses menu ini.',
             style: TextStyle(fontSize: 11, color: Colors.grey),
@@ -112,7 +116,8 @@ class _PinAdminDialogState extends State<_PinAdminDialog> {
               ),
             ),
           ),
-        ],
+          ],
+        ),
       ),
       actions: [
         TextButton(

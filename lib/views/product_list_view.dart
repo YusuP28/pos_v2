@@ -47,9 +47,11 @@ class _ProductListViewState extends State<ProductListView> {
       builder: (ctx) => AlertDialog(
         title: Text('Tambah Stok: ${p.name}',
             style: const TextStyle(fontSize: 14)),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
+        content: SingleChildScrollView(
+          padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
             Text('Stok saat ini: ${p.stock.toStringAsFixed(0)} ${p.unit}',
                 style: const TextStyle(fontSize: 11, color: Colors.grey)),
             const SizedBox(height: 8),
@@ -72,7 +74,8 @@ class _ProductListViewState extends State<ProductListView> {
                 isDense: true,
               ),
             ),
-          ],
+            ],
+          ),
         ),
         actions: [
           TextButton(
@@ -147,10 +150,12 @@ class _ProductListViewState extends State<ProductListView> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Cetak Label', style: TextStyle(fontSize: 15)),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
+        content: SingleChildScrollView(
+          padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(ctx).bottom),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
             Text('Produk: ${p.name}',
                 style: const TextStyle(fontSize: 12)),
             Text('Barcode: ${p.barcode}',
@@ -166,7 +171,8 @@ class _ProductListViewState extends State<ProductListView> {
                 isDense: true,
               ),
             ),
-          ],
+            ],
+          ),
         ),
         actions: [
           TextButton(
