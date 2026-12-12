@@ -12,7 +12,7 @@
     <application
         android:label="POS v2"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@drawable/ic_launcher_vector">
         <activity
             android:name=".MainActivity"
             android:exported="true"
