@@ -31,8 +31,6 @@ jobs:
           plugin_gradle=$(find "$HOME/.pub-cache/hosted/pub.dev" -type f -path '*/blue_thermal_printer-*/android/build.gradle' ! -path '*/example/*' -print -quit)
           test -f "$plugin_gradle"
           sed -i 's/compileSdkVersion 31/compileSdkVersion 36/' "$plugin_gradle"
-      - name: Generate launcher icons
-        run: dart run flutter_launcher_icons
       - name: Analyze
         run: flutter analyze --no-fatal-infos --no-fatal-warnings || true
       - name: Build APK split per ABI
